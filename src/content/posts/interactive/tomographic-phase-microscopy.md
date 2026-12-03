@@ -1,5 +1,5 @@
 ---
-title: "从声光调制到三维折射率"
+title: "Tomographic phase microscopy"
 published: 2026-12-03
 description: "精读 Choi 等人 2007 年的层析相位显微论文，用七个交互演示串联声光频移、外差拍频、四步相移和三维折射率重建。"
 category: "光学"
