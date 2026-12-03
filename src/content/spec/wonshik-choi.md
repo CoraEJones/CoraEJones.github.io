@@ -69,7 +69,7 @@ Wonshik Choi（최원식）是高丽大学物理系教授，领导该校的深�
 
 ### 早期工作与综述
 
-- [Tomographic phase microscopy](https://doi.org/10.1038/nmeth1078) · Wonshik Choi、Christopher Fang-Yen、Kamran Badizadegan 等 · *Nature Methods*，2007。由多角度相位测量重建细胞的三维折射率分布。
+- [Tomographic phase microscopy](https://doi.org/10.1038/nmeth1078) · Wonshik Choi、Christopher Fang-Yen、Kamran Badizadegan 等 · *Nature Methods*，2007。由多角度相位测量重建细胞的三维折射率分布。 [交互式精读](/posts/interactive/tomographic-phase-microscopy/)
 - [Deep optical imaging within complex scattering media](https://doi.org/10.1038/s42254-019-0143-2) · Seokchan Yoon、Moonseok Kim、Mooseok Jang 等 · *Nature Reviews Physics*，2020。按物理机制梳理时间门控、波前控制及散射介质成像。
 
 ## 沿作者查找
@@ -80,6 +80,7 @@ Wonshik Choi（최원식）是高丽大学物理系教授，领导该校的深�
 
 ## 阅读路径
 
-1. **先读 CASS，弄清什么信号能累积。** 画出同一目标受两束不同角度平面波照明的情形，问自己怎样对齐两次测量，让它们对应目标的同一空间频率。 [CASS 原文](https://doi.org/10.1038/nphoton.2015.24)
-2. **再读 CLASS，弄清为什么要估计两套相位。** 同一个反射矩阵元素包含入射和返回两程的畸变。用这个角度去看算法如何分别对两程做相位校正，以及校正前后单次散射的累积幅度怎样变化。 [CLASS 原文](https://doi.org/10.1038/s41467-017-02117-8)
-3. **最后对照一个应用和一个物理扩展。** 经颅成像考验像差随视场位置变化时的校正能力。多重散射轨迹追踪考验的是，当直达目标的成分很弱时，哪些绕行路径仍然携带可恢复的结构信息。 [经颅成像](https://doi.org/10.1126/sciadv.abo4366) · [多重散射轨迹追踪](https://doi.org/10.1038/s41467-023-42525-7)
+1. **从 TPM 开始，弄清相机怎样测出相位。** 顺着外差拍频、四步相移和多角度投影，把四张光强图与三维折射率重建连起来。 [第一篇 · 从声光调制到三维折射率](/posts/interactive/tomographic-phase-microscopy/)
+2. **读 CASS，弄清什么信号能累积。** 画出同一目标受两束不同角度平面波照明的情形，问自己怎样对齐两次测量，让它们对应目标的同一空间频率。 [CASS 原文](https://doi.org/10.1038/nphoton.2015.24)
+3. **读 CLASS，弄清为什么要估计两套相位。** 同一个反射矩阵元素包含入射和返回两程的畸变。用这个角度去看算法如何分别对两程做相位校正，以及校正前后单次散射的累积幅度怎样变化。 [CLASS 原文](https://doi.org/10.1038/s41467-017-02117-8)
+4. **对照一个应用和一个物理扩展。** 经颅成像考验像差随视场位置变化时的校正能力。多重散射轨迹追踪考验的是，当直达目标的成分很弱时，哪些绕行路径仍然携带可恢复的结构信息。 [经颅成像](https://doi.org/10.1126/sciadv.abo4366) · [多重散射轨迹追踪](https://doi.org/10.1038/s41467-023-42525-7)
