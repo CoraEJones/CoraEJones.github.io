@@ -1,0 +1,55 @@
+---
+import { getEntry, render } from 'astro:content';
+import MainGridLayout from '../../layouts/MainGridLayout.astro';
+import Markdown from '../../components/misc/Markdown.astro';
+import { url } from '../../utils/url-utils';
+
+const title = 'Wonshik Choi 课题组 · 深组织光学成像';
+const description = '从反射矩阵显微和波前整形到经颅成像与光纤内窥，沿代表论文了解 Wonshik Choi 课题组怎样在复杂介质中恢复和调控光场。';
+const guide = await getEntry('spec', 'wonshik-choi');
+if (!guide) throw new Error('Wonshik Choi research guide content not found');
+
+const { Content, headings } = await render(guide);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<MainGridLayout title={title} description={description} setOGTypeArticle>
+  <article class="card-base p-6 md:p-8 lg:p-10">
+    <header class="mx-auto max-w-[48rem]">
+      <nav aria-label="页面位置" class="mb-4 text-sm text-60">
+        <a href={url('/optics/#research-groups')} class="text-[var(--btn-content)] rounded underline underline-offset-4 focus-visible:outline-offset-4">光学</a>
+        <span aria-hidden="true" class="mx-2">/</span>课题组方向探索
+      </nav>
+      <p class="text-sm text-60 mb-2">Korea University · Center for Deep Optical Imaging</p>
+      <h1 class="text-2xl md:text-4xl font-bold leading-tight text-90">{title}</h1>
+      <p class="text-base text-75 leading-relaxed mt-4">{description}</p>
+      <nav aria-label="专题目录" class="mt-5 border-y border-[var(--line-divider)] py-2">
+        <ul class="flex flex-wrap gap-x-1">
+          {sections.map(({ slug, text }) => (
+            <li>
+              <a href={`#${slug}`} class="inline-flex min-h-11 items-center rounded-lg px-2.5 text-sm text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{text.replace(/#$/, '')}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <div class="research-copy mx-auto max-w-[48rem]">
+      <Markdown class="mt-6">
+        <Content />
+      </Markdown>
+    </div>
+  </article>
+</MainGridLayout>
+
+<style>
+  .research-copy :global(h2),
+  .research-copy :global(h3) {
+    scroll-margin-top: 6rem;
+  }
+
+  .research-copy :global(a:not(.anchor, .no-styling)) {
+    color: var(--btn-content);
+    text-decoration-color: currentColor;
+  }
+</style>
