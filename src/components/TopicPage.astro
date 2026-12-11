@@ -2,17 +2,21 @@
 import MainGridLayout from '../layouts/MainGridLayout.astro';
 import { getSortedPosts } from '../utils/content-utils';
 import { url } from '../utils/url-utils';
-interface Props { title: string; english: string; description: string; topics: string[]; }
+interface Props { title: string; english?: string; description: string; topics?: string[]; }
 const { title, english, description, topics } = Astro.props;
 const posts = (await getSortedPosts()).filter(p => p.data.category === title);
 ---
 <MainGridLayout title={title} description={description}>
 <section class="card-base p-6 md:p-8 mb-4">
-<p class="text-sm tracking-widest text-[var(--primary)] mb-3">{english}</p>
+{english && <p class="text-sm tracking-widest text-[var(--primary)] mb-3">{english}</p>}
 <h1 class="text-3xl font-bold text-90 mb-4">{title}</h1>
 <p class="text-60 leading-relaxed">{description}</p>
-<h2 class="font-bold text-lg text-90 mt-7 mb-3">关注的主题</h2>
-<div class="flex flex-wrap gap-2">{topics.map(t => <span class="rounded-lg px-3 py-2 text-sm bg-[var(--btn-regular-bg)] text-[var(--primary)]">{t}</span>)}</div>
+{topics && topics.length > 0 && (
+  <>
+    <h2 class="font-bold text-lg text-90 mt-7 mb-3">关注的主题</h2>
+    <div class="flex flex-wrap gap-2">{topics.map(t => <span class="rounded-lg px-3 py-2 text-sm bg-[var(--btn-regular-bg)] text-[var(--primary)]">{t}</span>)}</div>
+  </>
+)}
 </section>
 <slot name="reading" />
 <section class="card-base p-6 md:p-8">

@@ -28,6 +28,7 @@ export function getCategoryUrl(category: string | null): string {
 		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
 	)
 		return url("/archive/?uncategorized=true");
+	if (category.trim() === "每日小思考") return url("/daily-thoughts/");
 	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
 }
 
